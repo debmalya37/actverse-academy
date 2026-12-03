@@ -304,15 +304,15 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="w-full bg-ink py-10 text-bone md:py-12">
+    <section className="w-full bg-ink py-4 text-bone md:py-4">
       <Reveal className="mx-auto w-full max-w-7xl px-5">
         <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-4xl md:text-5xl">Why Choose Actverse Academy?</h2>
         <p className="mt-3 text-lg md:text-xl italic text-bone/80">More Than Acting. A Complete Performer Development Experience.</p>
         
-        <div className="mt-8 md:mt-10 rounded-2xl border border-border/40 bg-ink p-6 sm:p-10 lg:p-12">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-x-12 md:gap-y-12">
+        <div className="mt-4 md:mt-6 rounded-2xl border border-border/40 bg-ink p-2 sm:p-4 lg:p-6">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-8 md:gap-y-8">
             {features.map((feature, i) => (
-              <div key={i} className="flex flex-col">
+              <div key={i} className="flex flex-col shadow-md py-1 drop-shadow-gray-400 rounded-lg border-s-4 pl-2 border-yellow-50 bg-ink/80 transition-all hover:scale-[1.01] hover:bg-ink/90 ">
                 <feature.icon className="h-7 w-7 md:h-8 md:w-8 text-amber-500" strokeWidth={1.5} />
                 <h3 className="mt-3 md:mt-4 text-xl md:text-2xl font-semibold text-bone">{feature.title}</h3>
                 <p className="mt-1 md:mt-2 text-base md:text-lg text-bone/70">{feature.desc}</p>

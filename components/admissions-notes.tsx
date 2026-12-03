@@ -32,18 +32,15 @@ export function AdmissionsNotes() {
           Coming to Mumbai?
         </h2>
         <p className="mt-4 text-sm leading-relaxed text-foreground/85 md:mt-5 md:text-base md:leading-7 lg:text-[1.0625rem]">
-          We support outstation students in choosing paying guest, hotels,
-          service apartments and rentals. Hostel accommodation expenses start at{" "}
-           <b>{formatFee(HOUSING_START)} </b>  per month; costs vary by accommodation type
-          and location.
+          We support outstation students in choosing paying guest, hotels, service apartments and rentals. Hostel accommodation expenses start at {" "}
+           <b>{formatFee(HOUSING_START)} </b>  per month, 
+cost may vary as per type and location.
         </p>
         <h3 className="mt-6 font-display text-xl font-semibold tracking-tight md:text-2xl">
           Travel &amp; location
         </h3>
         <p className="mt-3 text-sm leading-relaxed text-foreground/85 md:text-base md:leading-7 lg:text-[1.0625rem]">
-          Find Actverse Academy in Versova, opposite Mukesh Khapra Casting.
-          Mumbai’s local trains, metro, buses, auto-rickshaws and cab services
-          keep the academy connected.
+          You can find Actverse Academy in Aram Nagar Part  2,  Versova,  right opposite the Mukesh Chhabra Casting Company. The academy is easily accessible and well-connected by Mumbai’s local trains, metro, buses, auto-rickshaws, and cabs.
         </p>
       </div>
     </div>

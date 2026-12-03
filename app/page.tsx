@@ -69,7 +69,7 @@ export default async function HomePage() {
   return (
     <div className="grain relative flex min-h-screen w-full max-w-[100vw] flex-col overflow-x-clip pb-20 md:pb-0">
       <div className="label-mono border-b  font-bold bg-ink py-2.5 text-center text-champagne w-full">
-        Today’s dreamers  | Tomorrow’s superstars
+        Time to Shine
       </div>
       <SiteHeader />
       <main className="flex-1 overflow-x-hidden w-full">
@@ -428,7 +428,7 @@ function DemoForm() {
     <section id="demo" className="w-full bg-card py-10 md:py-12">
       <div className="mx-auto w-full max-w-7xl px-5">
         {/* <Label n="10" t="Admissions" tone="text-anger" /> */}
-        <h2 className="text-4xl leading-tight sm:text-5xl md:text-6xl">Let’s talk about your <em className="text-cherry">dream</em></h2>
+        <h2 className="text-4xl leading-tight sm:text-5xl md:text-6xl">Your story starts <em className="text-cherry"> Here</em></h2>
         <p className="mt-4 md:mt-5 w-full max-w-xl text-base text-muted-foreground sm:text-lg md:text-xl">Ask our admissions team about courses, schedules and special offers.</p>
         <div className="mt-6 md:mt-8 flex w-full flex-col gap-3 sm:flex-row">
           <Button asChild className="h-12 w-full md:text-lg bg-cta text-primary-foreground hover:bg-cherry sm:w-auto">

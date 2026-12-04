@@ -22,22 +22,20 @@ export async function POST(req: Request) {
       );
     }
 
-    const details = [
-      `DOB: ${dob}`,
-      `Location: ${cityState}`,
-      `Prior Acting/Dance Training: ${priorTraining}`,
-      heardFrom ? `Heard From: ${heardFrom}` : null,
-      goal ? `Goal: ${goal}` : null,
-    ]
-      .filter(Boolean)
-      .join(" | ");
+    const payload = JSON.stringify({
+      dob: String(dob).trim(),
+      cityState: String(cityState).trim(),
+      priorTraining: String(priorTraining).trim(),
+      heardFrom: heardFrom ? String(heardFrom).trim() : "",
+      goal: goal ? String(goal).trim() : "",
+    });
 
     await prisma.lead.create({
       data: {
         name: String(fullName).trim(),
         phone: String(phone).trim(),
         course: String(programme).trim(),
-        message: details || null,
+        message: payload,
         status: "NEW",
       },
     });

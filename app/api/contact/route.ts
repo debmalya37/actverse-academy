@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import prisma from "@/lib/prisma";
 
 export async function POST(req: Request) {
   try {
@@ -21,22 +22,31 @@ export async function POST(req: Request) {
       );
     }
 
-    // TODO: Save to Prisma (e.g. prisma.lead.create) or send email/WhatsApp notification
-    console.log("New Actverse Enquiry:", {
-      fullName,
-      phone,
-      dob,
-      cityState,
-      priorTraining,
-      programme,
-      heardFrom,
-      goal,
+    const details = [
+      `DOB: ${dob}`,
+      `Location: ${cityState}`,
+      `Prior Acting/Dance Training: ${priorTraining}`,
+      heardFrom ? `Heard From: ${heardFrom}` : null,
+      goal ? `Goal: ${goal}` : null,
+    ]
+      .filter(Boolean)
+      .join(" | ");
+
+    await prisma.lead.create({
+      data: {
+        name: String(fullName).trim(),
+        phone: String(phone).trim(),
+        course: String(programme).trim(),
+        message: details || null,
+        status: "NEW",
+      },
     });
 
     return NextResponse.json({ success: true }, { status: 200 });
-  } catch {
+  } catch (err) {
+    console.error("Error saving lead:", err);
     return NextResponse.json(
-      { error: "Invalid request payload." },
+      { error: "Failed to save enquiry." },
       { status: 500 }
     );
   }

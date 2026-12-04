@@ -348,7 +348,7 @@ function Method() {
       <div className="mx-auto w-full max-w-7xl px-5">
         <Reveal>
           {/* <Label n="05" t="The Method" tone="text-surprise-bright" /> */}
-          <h2 id="method-h" className=" text-4xl leading-tight sm:text-5xl md:text-6xl">From read-through to <em>premiere</em></h2>
+          <h2 id="method-h" className=" text-4xl leading-tight sm:text-5xl md:text-6xl">Learn. Perform.<em> Shine.</em></h2>
         </Reveal>
         <ol className="relative mt-10 md:mt-14 grid w-full gap-8 md:grid-cols-4 md:gap-6">
           <div className="absolute left-0 right-0 top-[7px] hidden h-px w-full bg-gold-cta/40 md:block" aria-hidden />

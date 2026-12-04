@@ -71,6 +71,7 @@ const SOCIAL_LINKS = [
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const isContactPage = pathname === "/contact" || pathname.startsWith("/contact/");
 
   const isActive = (path: string, exact = false) => {
     if (exact) return pathname === path;
@@ -138,14 +139,16 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button
-            asChild
-            className="h-9 bg-cta px-3 text-sm text-primary-foreground hover:bg-cherry sm:h-10 sm:px-4 sm:text-base"
-          >
-            <Link href="/contact">
-              Enquire <ArrowUpRight className="ml-1 h-4 w-4" />
-            </Link>
-          </Button>
+          {!isContactPage && (
+            <Button
+              asChild
+              className="h-9 bg-cta px-3 text-sm text-primary-foreground hover:bg-cherry sm:h-10 sm:px-4 sm:text-base"
+            >
+              <Link href="/contact">
+                Enquire <ArrowUpRight className="ml-1 h-4 w-4" />
+              </Link>
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="icon"

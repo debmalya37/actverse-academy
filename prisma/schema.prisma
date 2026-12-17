@@ -57,6 +57,10 @@ model Course {
   category         CourseCategory
   duration         String          // e.g., "1 Month", "3 Months", "On Request"
   fee              Int?            // Nullable for "On Request"
+  discountPrice    Int?            // Manual final discounted price (e.g., 24000)
+  isDiscountActive Boolean         @default(false)
+  isUspActive      Boolean         @default(false)
+  uspContent       String?         @db.Text // USP content shown on course details page
   blurb            String          @db.Text // Short description for cards
   description      String?         @db.Text // Long description / details
   image            String?         // Optional cover image URL
@@ -160,4 +164,21 @@ model SiteSetting {
   value       String   @db.Text
   description String?  // Helper text for the admin (e.g., "Main contact number without +91")
   updatedAt   DateTime @updatedAt
+}
+
+// -----------------------------------------------------------------------------
+// FLASH BANNERS
+// -----------------------------------------------------------------------------
+
+model FlashBanner {
+  id        String   @id @default(cuid())
+  title     String
+  message   String   @db.Text
+  ctaLabel  String?
+  ctaHref   String?
+  badge     String?  // e.g., "NEW BATCH", "LIMITED SEATS"
+  isActive  Boolean  @default(true)
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }

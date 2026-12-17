@@ -9,6 +9,7 @@ import {
   MapPin,
   Check,
   MessageCircle,
+  Sparkles,
 } from "lucide-react";
 import { SiteShell } from "@/components/site-shell";
 import { Button } from "@/components/ui/button";
@@ -34,6 +35,34 @@ const STUDENT_BENEFITS = [
   "Career Guidance & Industry Insights",
 ] as const;
 
+function renderFeeDisplay(courseData: any) {
+  const hasActiveDiscount =
+    Boolean(courseData?.isDiscountActive) &&
+    courseData?.discountPrice !== null &&
+    courseData?.discountPrice !== undefined;
+
+  if (hasActiveDiscount) {
+    return (
+      <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span className="font-display text-[clamp(1.5rem,2.9vw,2.85rem)] font-semibold text-cherry">
+          {formatFee(Number(courseData.discountPrice))}
+        </span>
+        {courseData?.fee !== null && courseData?.fee !== undefined && (
+          <span className="font-display text-[clamp(1rem,1.5vw,1.35rem)] font-medium text-foreground/50 line-through">
+            {formatFee(Number(courseData.fee))}
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <p className="mt-2 font-display text-[clamp(1.5rem,2.9vw,2.85rem)] font-semibold">
+      {formatFee(courseData?.fee ?? null)}
+    </p>
+  );
+}
+
 // Generate dynamic SEO metadata based on the database
 export async function generateMetadata({
   params,
@@ -49,9 +78,17 @@ export async function generateMetadata({
     return { title: "Course not found — Actverse Academy" };
   }
 
+  const courseAny = course as any;
+  const effectiveFee =
+    Boolean(courseAny?.isDiscountActive) &&
+    courseAny?.discountPrice !== null &&
+    courseAny?.discountPrice !== undefined
+      ? Number(courseAny.discountPrice)
+      : course.fee;
+
   const description =
     course.seoDescription ||
-    `${course.name}: ${course.duration}, full-payment fee ${formatFee(course.fee)} plus applicable taxes. Enquire with Actverse Academy admissions.`;
+    `${course.name}: ${course.duration}, full-payment fee ${formatFee(effectiveFee)} plus applicable taxes. Enquire with Actverse Academy admissions.`;
   const title = course.seoTitle || `${course.name} — Actverse Academy`;
 
   return {
@@ -89,6 +126,12 @@ export default async function CourseDetail({
     notFound();
   }
 
+  const courseAny = course as any;
+  const showUsp =
+    Boolean(courseAny?.isUspActive) &&
+    typeof courseAny?.uspContent === "string" &&
+    courseAny.uspContent.trim().length > 0;
+
   return (
     <SiteShell>
       {/* Hero Section */}
@@ -118,26 +161,43 @@ export default async function CourseDetail({
       {/* Main Content */}
       <section className="mx-auto max-w-7xl px-5 py-12 sm:px-8 md:py-20 lg:px-10 lg:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-[1.5fr_1fr] lg:items-start lg:gap-20">
-          {/* Left Column: Details, Curriculum & Benefits */}
+          {/* Left Column: Details, USP, Curriculum & Benefits */}
           <div className="space-y-12 md:space-y-16">
             {/* Duration & Fee Bar */}
-            <div className="grid grid-cols-2 gap-6 border-y border-border py-6 sm:gap-10 md:py-9">
+            <div className="grid grid-cols-1 gap-6 border-y border-border py-6 sm:grid-cols-2 sm:gap-10 md:py-9">
               <div>
                 <p className="label-mono text-cherry">Duration</p>
                 <p className="mt-2 font-display text-[clamp(1.25rem,2.3vw,2.25rem)] font-semibold">
                   {course.duration}
                 </p>
               </div>
-              <div className="border-l border-border pl-6 sm:pl-10">
-                <p className="label-mono text-cherry">Full-payment fee</p>
-                <p className="mt-2 font-display text-[clamp(1.5rem,2.9vw,2.85rem)] font-semibold">
-                  {formatFee(course.fee)}
+              <div className="border-t border-border pt-5 sm:border-l sm:border-t-0 sm:pl-10 sm:pt-0">
+                <p className="label-mono text-cherry">
+                  {Boolean(courseAny?.isDiscountActive) &&
+                  courseAny?.discountPrice !== null &&
+                  courseAny?.discountPrice !== undefined
+                    ? "Special / Discounted Fee"
+                    : "Full-payment fee"}
                 </p>
+                {renderFeeDisplay(courseAny)}
                 <p className="mt-1.5 text-[clamp(0.8rem,0.95vw,0.95rem)] text-foreground/75">
                   Taxes applicable as per govt. norms.
                 </p>
               </div>
             </div>
+
+            {/* USP Highlight Block (Shown only when USP toggle is ON and content exists) */}
+            {showUsp && (
+              <div className="rounded-2xl border border-cherry/30 bg-cherry/5 p-5 sm:p-7">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="h-4 w-4 shrink-0 text-cherry" />
+                  <p className="label-mono text-cherry">Course USP</p>
+                </div>
+                <p className="mt-2.5 whitespace-pre-wrap text-[clamp(0.95rem,1.2vw,1.1875rem)] leading-relaxed text-foreground">
+                  {courseAny.uspContent.trim()}
+                </p>
+              </div>
+            )}
 
             {/* About the Course */}
             {course.description && (
@@ -189,9 +249,7 @@ export default async function CourseDetail({
 
             {/* Additional Student Benefits */}
             <div className="border-t border-border pt-10 md:pt-14">
-              <p className="label-mono text-cherry">
-                Included with every batch
-              </p>
+              <p className="label-mono text-cherry">Included with every batch</p>
               <h2 className="mt-2 font-display text-[clamp(1.5rem,2.5vw,2.375rem)] font-semibold tracking-tight">
                 Additional Student Benefits
               </h2>

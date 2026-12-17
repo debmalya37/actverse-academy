@@ -15,15 +15,15 @@ async function checkAdmin() {
 // --- DASHBOARD ANALYTICS ---
 export async function getDashboardStats() {
   await checkAdmin();
-  
+
   const totalLeads = await prisma.lead.count();
   const newLeads = await prisma.lead.count({ where: { status: "NEW" } });
   const totalCourses = await prisma.course.count();
-  
+
   // Group leads by status for the pie chart
   const leadsByStatus = await prisma.lead.groupBy({
-    by: ['status'],
-    _count: { status: true }
+    by: ["status"],
+    _count: { status: true },
   });
 
   return { totalLeads, newLeads, totalCourses, leadsByStatus };
@@ -34,7 +34,7 @@ export async function getLeads(statusFilter?: string) {
   await checkAdmin();
   return await prisma.lead.findMany({
     where: statusFilter && statusFilter !== "ALL" ? { status: statusFilter } : {},
-    orderBy: { createdAt: "desc" }
+    orderBy: { createdAt: "desc" },
   });
 }
 
@@ -42,17 +42,39 @@ export async function updateLeadStatus(id: string, status: string) {
   await checkAdmin();
   await prisma.lead.update({
     where: { id },
-    data: { status }
+    data: { status },
   });
   revalidatePath("/admin/leads");
 }
 
-// --- COURSE MANAGEMENT (Basic Template) ---
+// --- COURSE MANAGEMENT ---
 export async function getCourses() {
   await checkAdmin();
   return await prisma.course.findMany({
     orderBy: { createdAt: "desc" },
-    include: { syllabusModules: true }
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      category: true,
+      duration: true,
+      fee: true,
+      discountPrice: true,
+      isDiscountActive: true,
+      isUspActive: true,
+      uspContent: true,
+      blurb: true,
+      description: true,
+      image: true,
+      tags: true,
+      seoTitle: true,
+      seoDescription: true,
+      seoKeywords: true,
+      isActive: true,
+      createdAt: true,
+      updatedAt: true,
+      syllabusModules: true,
+    },
   });
 }
 
